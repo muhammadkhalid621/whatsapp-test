@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp Lead Triage Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <div>
+          <p class="eyebrow">Tiny lead ops prototype</p>
+          <h1>WhatsApp-style lead triage</h1>
+          <p class="intro">
+            Paste five messy inbound messages. The app classifies each lead, flags urgency,
+            suggests the next action, and drafts a human reply.
+          </p>
+        </div>
+        <button id="loadSamples" class="secondary" type="button">Load samples</button>
+      </section>
+
+      <section class="workbench" aria-label="Lead triage workbench">
+        <div class="composer">
+          <label for="messages">Inbound messages</label>
+          <textarea id="messages" spellcheck="true"></textarea>
+          <div class="composer-actions">
+            <span id="messageCount">0 messages</span>
+            <button id="analyze" type="button">Analyze leads</button>
+          </div>
+        </div>
+
+        <aside class="logic-panel" aria-label="Logic split">
+          <h2>Logic split</h2>
+          <div class="logic-item">
+            <strong>Deterministic</strong>
+            <p>Keyword scoring, category routing, urgency, SLA, and data minimization.</p>
+          </div>
+          <div class="logic-item">
+            <strong>AI-assisted</strong>
+            <p>Draft reply tone, summary wording, and softer handling of messy phrasing.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Results</h2>
+          <p id="summary">No leads analyzed yet.</p>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <template id="resultTemplate">
+      <article class="lead-card">
+        <div class="lead-topline">
+          <span class="badge"></span>
+          <span class="urgency"></span>
+        </div>
+        <p class="message"></p>
+        <dl class="facts">
+          <div>
+            <dt>Next action</dt>
+            <dd class="action"></dd>
+          </div>
+          <div>
+            <dt>Why</dt>
+            <dd class="reason"></dd>
+          </div>
+        </dl>
+        <div class="reply-block">
+          <div class="reply-title">
+            <span>Draft human reply</span>
+            <small>AI-assisted</small>
+          </div>
+          <p class="reply"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

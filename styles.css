@@ -1,0 +1,298 @@
+:root {
+  color-scheme: light;
+  --ink: #17211b;
+  --muted: #65706a;
+  --line: #dbe6df;
+  --wash: #f5f8f6;
+  --panel: #ffffff;
+  --green: #128c7e;
+  --green-deep: #075e54;
+  --amber: #a15c00;
+  --red: #b42318;
+  --blue: #175cd3;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--wash);
+  color: var(--ink);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 34px 0 48px;
+}
+
+.header,
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--green-deep);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.intro {
+  max-width: 690px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green-deep);
+  color: white;
+  padding: 0 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green);
+}
+
+button.secondary {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--green-deep);
+}
+
+button.secondary:hover {
+  border-color: var(--green);
+}
+
+.workbench {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.composer,
+.logic-panel,
+.lead-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.composer {
+  padding: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 250px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+textarea:focus {
+  border-color: var(--green);
+  outline: 3px solid rgb(18 140 126 / 18%);
+}
+
+.composer-actions,
+.section-title,
+.lead-topline,
+.reply-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.composer-actions {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.logic-panel {
+  padding: 18px;
+}
+
+.logic-item + .logic-item {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.logic-item p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.section-title {
+  margin: 30px 0 14px;
+}
+
+.section-title p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lead-card {
+  padding: 18px;
+}
+
+.badge,
+.urgency,
+.reply-title small {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.badge {
+  background: rgb(18 140 126 / 12%);
+  color: var(--green-deep);
+}
+
+.urgency {
+  background: #edf2f7;
+  color: #344054;
+}
+
+.urgency.high {
+  background: rgb(180 35 24 / 10%);
+  color: var(--red);
+}
+
+.urgency.medium {
+  background: rgb(161 92 0 / 12%);
+  color: var(--amber);
+}
+
+.message {
+  margin: 16px 0;
+  color: #2f3933;
+  line-height: 1.55;
+}
+
+.facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  gap: 4px;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.reply-block {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+.reply-title {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.reply-title small {
+  background: rgb(23 92 211 / 10%);
+}
+
+.reply {
+  margin: 10px 0 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 820px) {
+  .header,
+  .workbench,
+  .results {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    align-items: start;
+  }
+
+  .section-title,
+  .composer-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
